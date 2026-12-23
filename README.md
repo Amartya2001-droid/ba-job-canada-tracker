@@ -6,13 +6,13 @@ This repository tracks a 7-day sprint to become job-ready for a fresher Business
 
 Explore both SQL report datasets, filter their rows, and review project previews and application tracker data. The dashboard adapts to mobile screens; wide data tables scroll within their panels.
 
-Pages publishes the static dashboard after tests pass. Each deployment attempt uses its own artifact name so reruns cannot collide with earlier uploads. The deployment workflow then fetches the public dashboard, JavaScript, CSS, snapshot, SQL reports, and trackers and requires them to match the uploaded files. See [deployment runs](https://github.com/Amartya2001-droid/ba-job-canada-tracker/actions/workflows/deploy-pages.yml) for verified status. Final Power BI PNG/PDF exports remain pending; the SVG previews and SQLite reports are available.
+Pages publishes an allowlisted healthcare showcase after tests pass (aggregate CSV reports and SVG previews only). The old frontend bookmark redirects to the public showcase. Personal application/networking trackers, snapshots, frontend scripts and other workspace files are excluded from the deployment artifact. The post-deployment check verifies only the new public assets. Each deployment attempt uses its own artifact name. See [deployment runs](https://github.com/Amartya2001-droid/ba-job-canada-tracker/actions/workflows/deploy-pages.yml) for verified status. Final Power BI PNG/PDF exports remain pending; the SVG previews and SQLite reports are available.
 
 Program reports: [10-day agent program — daily log](https://github.com/Amartya2001-droid/ba-job-canada-tracker/issues/1). Repository rules: [AGENTS.md](AGENTS.md).
 
 ## Goal
 
-Local checks require Python 3, Node.js, Bash, and (for SQL report tests) zsh and SQLite. Run `python3 -m unittest discover -s tests -v` for regression tests. Pages runs tests and tracker validation before publishing and generates a fresh deployment snapshot. Local verification leaves the tracked snapshot unchanged.
+Local checks require Python 3, Node.js, Bash, and (for SQL report tests) zsh and SQLite. Run `python3 -m unittest discover -s tests -v` for regression tests. Pages runs tests and tracker validation before building the separate allowlisted public artifact. Private trackers remain local to the repository workspace and are not served by that artifact. Local verification leaves the tracked snapshot unchanged.
 
 Build proof of work for a Canadian healthcare focus, turn public data into portfolio-ready analysis, and track targeted applications.
 
@@ -54,7 +54,7 @@ The frontend includes project summaries, direct links to portfolio assets, a liv
 
 ## Production Path
 
-The frontend has been updated to use deploy-safe relative paths, and the repo now includes a GitHub Pages workflow for publishing the dashboard as a static portfolio site.
+The local frontend is for local tracking and analytics. GitHub Pages publishes only the separate healthcare showcase; it does not deploy the full frontend.
 
 - Launch checklist: `docs/production-launch-checklist.md`
 - Deployment guide: `docs/github-pages-deployment.md`

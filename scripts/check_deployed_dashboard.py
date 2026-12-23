@@ -7,6 +7,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ASSETS = (
     "index.html",
+    "frontend/index.html",
     "reports/sqlite/wait_times_summary.csv",
     "reports/sqlite/province_facility_coverage.csv",
     "assets/screenshots/wait-times-dashboard-preview.svg",

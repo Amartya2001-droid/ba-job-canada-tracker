@@ -31,6 +31,14 @@ def build(root: Path, output: Path):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
     (output / "index.html").write_text(HTML, encoding="utf-8")
+    # Preserve the previous showcase bookmark without copying the private UI.
+    (output / "frontend").mkdir()
+    (output / "frontend/index.html").write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta http-equiv="refresh" content="0;url=../index.html">'
+        '<title>Portfolio moved</title><p><a href="../index.html">Open the public portfolio</a></p></html>',
+        encoding="utf-8",
+    )
     (output / ".nojekyll").touch()
 
 if __name__ == "__main__":
