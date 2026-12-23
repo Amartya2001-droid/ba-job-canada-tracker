@@ -53,11 +53,14 @@ jobs:
           ./scripts/check_networking_tracker.sh
           ./scripts/export_portfolio_snapshot.sh
 
+      - name: Build public portfolio artifact
+        run: python3 scripts/build_public_site.py "${{ runner.temp }}/public-portfolio"
+
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_attempt }}
-          path: .
+          path: ${{ runner.temp }}/public-portfolio
 
       - name: Deploy to GitHub Pages
         id: deployment
@@ -68,4 +71,4 @@ jobs:
       - name: Verify live dashboard matches this deployment
         env:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
-        run: python3 scripts/check_deployed_dashboard.py "$PAGES_URL"
+        run: python3 scripts/check_deployed_dashboard.py "$PAGES_URL" --root "${{ runner.temp }}/public-portfolio"

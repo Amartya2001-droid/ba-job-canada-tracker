@@ -6,15 +6,14 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ASSETS = (
-    'frontend/index.html',
-    'frontend/app.js',
-    'frontend/styles.css',
-    'reports/portfolio/portfolio_snapshot.json',
-    'reports/sqlite/wait_times_summary.csv',
-    'reports/sqlite/province_facility_coverage.csv',
-    'tracker/applications.csv',
-    'tracker/networking.csv',
+    "index.html",
+    "frontend/index.html",
+    "reports/sqlite/wait_times_summary.csv",
+    "reports/sqlite/province_facility_coverage.csv",
+    "assets/screenshots/wait-times-dashboard-preview.svg",
+    "assets/screenshots/access-coverage-dashboard-preview.svg",
 )
+
 
 
 def verify(base_url, root=ROOT):
@@ -31,10 +30,11 @@ def verify(base_url, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('base_url')
+    parser.add_argument('--root', type=pathlib.Path, required=True)
     args = parser.parse_args()
     for attempt in range(12):
         try:
-            verify(args.base_url)
+            verify(args.base_url, args.root)
             return
         except (OSError, ValueError) as error:
             if attempt == 11:

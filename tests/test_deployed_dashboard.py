@@ -46,11 +46,11 @@ class DeployedDashboardTests(unittest.TestCase):
         deployed.verify(self.url, self.expected)
 
     def test_stale_snapshot_fails(self):
-        (self.public / 'reports/portfolio/portfolio_snapshot.json').write_text('stale')
-        with self.assertRaisesRegex(ValueError, 'portfolio_snapshot.json'):
+        (self.public / 'reports/sqlite/wait_times_summary.csv').write_text('stale')
+        with self.assertRaisesRegex(ValueError, 'wait_times_summary.csv'):
             deployed.verify(self.url, self.expected)
 
     def test_missing_dashboard_fails(self):
-        (self.public / 'frontend/index.html').unlink()
+        (self.public / 'index.html').unlink()
         with self.assertRaises(urllib.error.HTTPError):
             deployed.verify(self.url, self.expected)
